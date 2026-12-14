@@ -1,0 +1,93 @@
+version: "v0.4"
+project:
+  name: "A polynomial lower bound for the span of three powerful numbers"
+  description: >-
+    For the increasing sequence of positive powerful numbers, one positive
+    real exponent c satisfies n_(k+2) - n_k > n_k^c at every positive index.
+    The proof uses two applications of a uniform bound for systems of
+    linear forms. An exceptional equation in the first application either
+    bounds the first term by a power of the span up to a constant or
+    restricts the ratio of the shifts to a finite set.
+  authors: ["Evan Sinclair Smith"]
+  responsible_maintainers: ["Evan Sinclair Smith"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11J97"]
+sources:
+  - title: "A polynomial lower bound for the span of three powerful numbers"
+    authors: ["Evan Sinclair Smith"]
+    type: "other"
+    id: "https://github.com/evnsnclr/solved-conjectures/blob/230c07602d930bbb25d6ec1ff9d04f52cf21259c/results/erdos-364-strong/PROOF.md"
+    relationship: "formalizes"
+    note: >-
+      This is the proof from the earlier collection, repackaged with its
+      original mathematics. The current citation names Evan Sinclair Smith.
+      The historical v1.1.1 byline read Evan Smith and GPT-6.3 Astra.
+      See automation for the scope of AI use. No priority claim is made.
+  - title: "Problems and results on number theoretic properties of consecutive integers and related questions"
+    authors: ["Paul Erdős"]
+    type: "paper"
+    id: "https://users.renyi.hu/~p_erdos/1976-39.pdf"
+    location: "Congressus Numerantium XVI (1976), pp. 25–44, polynomial question on p. 31."
+    relationship: "background"
+    note: "The question being answered."
+  - title: "Left to Solve discussion of Erdős 364, strong variant"
+    type: "web discussion"
+    id: "https://lefttosolve.com/p/Erdos364.erdos_364.variants.strong"
+    relationship: "background"
+    note: "Includes the finite-ratio reduction by @0thomas and earlier related approaches. No proof term was imported from this discussion."
+related_formalizations:
+  - id: "https://github.com/evnsnclr/solved-conjectures/blob/230c07602d930bbb25d6ec1ff9d04f52cf21259c/lean/OneFile.lean"
+    relationship: "adapts"
+    note: "The direct proof was converted to module format for this project."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/364.lean#L45-L48"
+    relationship: "adapts"
+    note: "The target and the Full and Powerful definitions were adapted with smaller imports. Only the statement is used."
+  - id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean#L23-L25"
+    relationship: "builds-on"
+    note: "The solution imports the proof of uniformFormsBound and its dependencies. The Challenge imports Mathlib only."
+status:
+  scope: >-
+    Erdos364.erdos_364.variants.strong only. The exponent is existential.
+    No conclusion excluding all triples of consecutive powerful integers is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "OpenAI Codex"
+      tool_setup: "AI proof search, ten research and review roles, Lean development, proof checking, packaging and drafting."
+      prompting_notes: "The user selected the problem and asked for independent proof attempts and verification."
+    - method: "agent"
+      framework: "Anthropic Claude Code"
+      tool_setup: "Acknowledged for research assistance in the collection. No specific proof step is attributed to this tool."
+  notes: >-
+    Evan Sinclair Smith chose the question and directed the work. OpenAI
+    Codex developed the mathematical argument, formalized it, performed
+    internal checks and prepared the port. The historical model label
+    does not establish the exact runtime model. OpenAI separately supplied
+    the general theorem on systems of linear forms.
+fidelity:
+  divergences: >-
+    The reference enumeration starts at index zero with zero, whose finite
+    set of prime factors is empty. This adds one automatic inequality.
+    The remaining terms are the positive powerful numbers in order.
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The public development received internal AI review, Lean checks and
+    certificate replay. The module conversion received local compilation
+    checks with a previously built dependency cache on Lean 4.34.1.
+    This account covers those earlier checks. It does not claim human
+    peer review or Palomar acceptance of this port.
+alignment:
+  namespace: "Erdos364"
+  statements:
+    - source: "Erdős (1976), p. 31"
+      lean: "Erdos364.erdos_364.variants.strong"
+      module: "Solution"
+      status: "adapted"
+      note: "All indices and strict inequality, with the reference convention at zero."
