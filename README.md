@@ -34,3 +34,7 @@ bash scripts/test-linux.sh 2>&1 | tee ../erdos364-linux.log
 The script retrieves dependencies, builds the arithmetic input and both modules, then runs the template Comparator driver. The [manual workflow](.github/workflows/palomar-preflight.yml) runs Palomar's mechanical preflight on the selected commit. Neither check registers the result. The [earlier certificate](https://github.com/evnsnclr/solved-conjectures/releases/tag/v1.1.1) covers the earlier proof export only.
 
 See [LICENSE](LICENSE) and [NOTICE](NOTICE) for Apache-2.0 terms and third-party credits.
+
+## Submission note
+
+This commit changes only this file. It was made on 18 December 2026 to submit the package to Palomar again, after the submission of 15 December passed verification and review but did not register. The Lean sources and build files are those of commit `8c47a43`.
